@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+main { max-width: 480px; margin: 24px auto; padding: 20px; }
+label { display: block; margin: 24px 0; }
+input[type=range] { display: block; width: 100%; }
+button { padding: 10px; cursor: pointer; }
+.ar { overflow: hidden; }
+#panel { position: fixed; top: 12px; left: 12px; z-index: 10;
+ background: white; color: black; padding: 12px; border-radius: 8px; }
+#reading { margin: 8px 0; }
+
+.connection label { margin: 0 0 5px; }
+.connection input { padding: 8px; width: 150px; max-width: 90%; }
+.connection button { margin: 5px 0; }
+#panel { max-width: min(340px, 85vw); overflow-wrap: anywhere; }
+#status { margin-top: 8px; overflow-wrap: anywhere; }
+button:disabled { cursor: not-allowed; }
