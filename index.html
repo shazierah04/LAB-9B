@@ -1,19 +1,71 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WebAR monitor</title><link rel="stylesheet" href="style.css">
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
-</head><body class="ar">
-<div id="panel"><div class="connection"><label for="group">Group Code</label><input id="group" placeholder="e.g. g09-k7m42x" maxlength="40" autocomplete="off"><button id="connect">Connect MQTT</button></div><div id="status">Not connected</div>
-<div id="reading">Waiting for data</div>
-<button id="demo">Local test (no MQTT)</button></div>
-<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;"
- vr-mode-ui="enabled: false">
- <a-marker preset="hiro">
-  <a-box id="cube" position="0 0.5 0" color="#888888"></a-box>
-  <a-text id="label" value="Waiting" align="center"
-   position="0 1.3 0" color="#FFFFFF" width="4"></a-text>
- </a-marker><a-entity camera></a-entity>
-</a-scene><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 9C - Smart IoT Sensor</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
+</head>
+
+<body class="ar">
+
+  <div id="panel">
+    <div class="connection">
+      <label for="group">Group Code</label>
+      <input id="group" placeholder="e.g. g09-k7m42x"
+        maxlength="40" autocomplete="off">
+      <button id="connect">Connect MQTT</button>
+    </div>
+
+    <div id="status">Not connected</div>
+    <div id="reading">Waiting for data</div>
+    <button id="demo">Local test (no MQTT)</button>
+  </div>
+
+  <a-scene embedded
+    arjs="sourceType: webcam; debugUIEnabled: false;"
+    vr-mode-ui="enabled: false">
+
+    <a-marker preset="hiro">
+
+      <!-- Main 3D Sensor -->
+      <a-box id="cube"
+        position="0 0.5 0"
+        width="1"
+        height="0.7"
+        depth="0.3"
+        color="#22aa55">
+      </a-box>
+
+      <!-- Sensor Display -->
+      <a-box position="0 0.55 0.16"
+        width="0.8"
+        height="0.35"
+        depth="0.02"
+        color="#222222">
+      </a-box>
+
+      <!-- Temperature and Voltage Label -->
+      <a-text id="label"
+        value="IoT SENSOR"
+        align="center"
+        position="0 0.55 0.18"
+        color="#00ff00"
+        width="2">
+      </a-text>
+
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
